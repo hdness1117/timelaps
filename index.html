@@ -193,7 +193,7 @@ select{height:48px;line-height:1.2;padding:0 12px;font-family:var(--f-body);font
 .road{background:#efe3c4;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:18px}
 .ricesvg{width:100%;max-width:min(560px,max(300px,calc((100vh - 360px) * 1.44)));background:#d9c79d;border:3px solid #8a5a36;border-radius:14px;touch-action:none;display:block;margin:6px auto;user-select:none}.gr.sel ellipse,.gr.sel circle,.gr.sel path{stroke:#2a6fdb;stroke-width:1.8}
 .jars{display:flex;gap:8px;max-width:560px;margin:6px auto}.jarb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fffdf7;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font-family:var(--f-ui);font-size:17px;color:var(--ink);cursor:pointer}.jarb small{color:var(--mut);font-size:15px}.jarb.shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-.jar13{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:8px 0}.j13{aspect-ratio:1/2;border:2px solid #8a5a36;border-radius:4px 4px 8px 8px;background:#fffdf7;display:flex;align-items:flex-end;overflow:hidden}.j13 i{display:block;width:100%;background:#f1e6c0}
+.jar13{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:8px 0}.j13{aspect-ratio:1/2;border:2px solid #8a5a36;border-radius:4px 4px 8px 8px;background:#fffdf7;display:flex;align-items:flex-end;overflow:hidden}.j13 i{display:block;width:100%;background:#e9d9a0}.j13.ghost{border-style:dashed;opacity:.55}.lab{font-size:17px;margin:4px 0}.jar13.byeol .j13 i{background:#9cc3f0}.jar13.byeol .j13{border-color:#2a6fdb}.byeolbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:15px;line-height:1.6}.byeolbox>div{border:2px solid #cfd8e8;border-radius:10px;padding:8px 10px;background:#f4f8ff}.byeolbox>div:last-child{border-color:#d9b98f;background:#fff7ea}.mo13{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;font-size:12px;color:var(--mut);text-align:center}.mo13 small{display:none}
 </style>
 </head>
 <body>
@@ -340,6 +340,7 @@ const LESSON = {
           { text: '재정과 공납의 창고도 고갈되어 서울의 관리들에게 월급이 지급되지 않았으며, 5군영의 병사도 종종 [군량|gunryang]을 받지 못하여 급기야 5군영을 [2군영으로 줄이고|gun2] 노약자는 내쫓았다.', qs: [{ k: 'gunryang', q: '5군영의 병사들이 무엇을 받지 못했나요?' }, { k: 'gun2', q: '5군영은 어떻게 축소되었나요?' }] },
           { text: '도태되어 기댈 곳이 없던 이들은 [완력으로 난을 일으키려고|nan] 하였다.', qs: [{ k: 'nan', q: '군인들은 어떻게 하기로 했나요?' }] }] }] },
       qs: [
+        { level: '표면적 질문', q: '별기군(신식 군인)과 구식군인의 처지를 알맞게 연결해 보세요.', pairs: [['일본인 교관에게 훈련을 받음', '별기군'], ['급료가 13개월 밀림', '구식군인'], ['새 군복과 신식 무기를 받음', '별기군'], ['5군영이 2군영으로 줄며 일부 쫓겨남', '구식군인']], choices: ['별기군', '구식군인'], ex: '같은 군인인데도 별기군은 우대받고 구식군인은 급료도 못 받고 쫓겨났어요. 이 차별이 불만을 키웠어요.' },
         { level: '의미 파악 질문', q: '구식군인들은 자신들이 급료를 받지 못한 이유가 무엇이라고 생각했을까요?' },
         { level: '의미 분석 질문', q: '군량과 관련된 문제로 생긴 반란이 왜 일본 공사관 공격까지 이어졌을까요?' }] },
     { id: 'c4', game: 'run', run: true, title: '3일 만의 새 정부', year: '1884', video: 'https://www.youtube.com/shorts/AYzDqZYQ1s0',
@@ -1073,8 +1074,14 @@ function riceDraw() {
     <div class="jars">${['rice', 'bran', 'sand'].map(t => `<button class="jarb" data-act="rice_jar" data-t="${t}"><svg viewBox="-12 -8 24 16" width="44" height="26">${riceShape(t)}</svg><b>${RICE_T[t][0]} 병</b><small id="jc-${t}">${(t === 'rice' ? 44 : t === 'bran' ? 24 : 22) - R.left[t]}</small></button>`).join('')}</div><div id="ricemsg" class="toast" style="min-height:22px">${esc(R.msg || '알갱이를 네모로 묶어 보세요.')}</div>`;
     riceBind();
   } else {
-    h.innerHTML = `<div class="toast">…13개월 만에 받은 급료</div><div class="jar13">${Array.from({ length: 13 }, (_, i) => `<div class="j13"><i style="height:${i === 0 ? 50 : 0}%"></i></div>`).join('')}</div>
-    <p style="font-size:20px;margin:10px 0"><b>13개월 만에 받은 월급이, 한 달 치에, 그것도 절반?</b></p><p>이 억울함이 군인들을 거리로 불러냈다.</p><button class="btn" data-act="ricedone">⛏️ 사료 캐러 가기 ▶</button>`;
+    const jar = (pct, ghost) => `<div class="j13 ${ghost ? 'ghost' : ''}"><i style="height:${pct}%"></i></div>`;
+    const owe = `<div class="lab">받아야 할 급료 · <b>13개월 치</b></div><div class="jar13">${Array.from({ length: 13 }, () => jar(100)).join('')}</div><div class="mo13">${Array.from({ length: 13 }, (_, i) => `<span>${i + 1}</span>`).join('')}<small>개월</small></div>`;
+    if (!R.rev) h.innerHTML = `<div class="toast">그런데 이 쌀은… 13개월 동안 밀린 급료였어요</div>${owe}<p style="margin:10px 0">군인들은 13개월 동안 급료를 받지 못했어요. 원래라면 병 13개를 가득 채울 양이에요.</p><button class="btn" data-act="rice_rev">내가 받은 쌀 확인하기 ▶</button>`;
+    else h.innerHTML = `${owe}<div class="lab" style="margin-top:12px">실제로 받은 급료 · <b>한 달 치의 절반</b></div><div class="jar13">${Array.from({ length: 13 }, (_, i) => jar(i === 0 ? 50 : 0, i > 0)).join('')}</div>
+    <p style="margin:10px 0">방금 고른 자루: <b>90알 중 쌀은 44알</b> — 나머지 46알은 겨와 모래였어요.</p>
+    <div class="lab" style="margin-top:12px">같은 시기 <b>별기군(신식 군인)</b>이 받은 급료 · <b>매달 제때, 가득</b></div><div class="jar13 byeol">${Array.from({ length: 13 }, () => jar(100)).join('')}</div>
+    <div class="byeolbox"><div><b>별기군</b><br>🧥 새 군복·신식 무기<br>🎖️ 일본인 교관이 훈련<br>💰 급료·대우 우대</div><div><b>구식군인</b><br>🧥 낡은 군복<br>🔻 5군영 → 2군영으로 축소<br>💸 급료 13개월 밀림</div></div>
+    <p style="font-size:20px;margin:6px 0"><b>같은 군인인데, 한쪽은 제때 받고 한쪽은 13개월 만에 절반만 받았다.</b></p><p>이 차별이 군인들을 거리로 불러냈다.</p><button class="btn" data-act="ricedone">⛏️ 사료 캐러 가기 ▶</button>`;
   }
 }
 function riceBind() {
@@ -1447,6 +1454,7 @@ $app.addEventListener('click', async e => {
   if (a === 'minedone') { DG = null; go('dig'); return render(); }
   if (a === 'torice') { RICE = null; go('rice'); return render(); }
   if (a === 'rice_next') { const R = RICE, L = R.scene === 'intro' ? RICE_L1 : RICE_L2; if (R.i < L.length - 1) R.i++; else if (R.scene === 'intro') R.scene = 'sort'; else R.scene = 'reveal'; riceDraw(); return; }
+  if (a === 'rice_rev') { RICE.rev = 1; riceDraw(); return; }
   if (a === 'rice_jar') { riceJar(el.dataset.t); return; }
   if (a === 'ricedone') { DG = null; go('dig'); return render(); }
   if (a === 'tostance') { S.mi = 0; window.__opt = null; go('stance'); return render(); }
